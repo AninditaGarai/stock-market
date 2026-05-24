@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stock Intelligence Terminal</title>
+    <link rel="stylesheet" href="/static/styles.css?v=live" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">AI</span>
+          <div>
+            <strong>Stock Intel</strong>
+            <small>Market intelligence terminal</small>
+          </div>
+        </div>
+        <nav>
+          <button class="nav-item active" data-view="dashboard">Dashboard</button>
+          <button class="nav-item" data-view="stock">Stock Detail</button>
+          <button class="nav-item" data-view="screener">Stock Screener</button>
+          <button class="nav-item" data-view="assistant">AI Assistant</button>
+          <button class="nav-item" data-view="portfolio">Portfolio Lab</button>
+          <button class="nav-item" data-view="paper">Paper Trade</button>
+          <button class="nav-item" data-view="reports">AI Reports</button>
+        </nav>
+        <div class="system-card">
+          <span>Pipeline</span>
+          <strong>Market APIs -> FastAPI -> ML -> AI Insights -> UI</strong>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">AI fintech terminal</p>
+            <h1>AI-Powered Stock Market Intelligence Terminal</h1>
+          </div>
+          <div class="top-actions">
+            <div class="market-status">
+              <span class="pulse"></span>
+              <strong>Live simulation</strong>
+              <small id="clock">--</small>
+            </div>
+            <div class="ticker-select">
+              <label for="symbolSelect">Symbol</label>
+              <select id="symbolSelect"></select>
+            </div>
+          </div>
+        </header>
+
+        <section id="dashboard" class="view active">
+          <div class="hero-strip">
+            <div>
+              <p class="eyebrow">Command center</p>
+              <h2>Real-time style market intelligence, prediction, sentiment, alerts, and execution tools.</h2>
+            </div>
+            <div class="hero-tools">
+              <span>ML Prediction</span>
+              <span>Sentiment AI</span>
+              <span>Anomaly Scan</span>
+              <span>Risk Engine</span>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <article class="metric">
+              <span>Fear & Greed</span>
+              <strong id="fearGreed">--</strong>
+              <small id="breadth">Loading market breadth</small>
+            </article>
+            <article class="metric">
+              <span>Top Gainer</span>
+              <strong id="topGainer">--</strong>
+              <small>Momentum watch</small>
+            </article>
+            <article class="metric">
+              <span>Top Loser</span>
+              <strong id="topLoser">--</strong>
+              <small>Risk watch</small>
+            </article>
+            <article class="metric">
+              <span>Active Alerts</span>
+              <strong id="alertCount">--</strong>
+              <small>Real-time style signals</small>
+            </article>
+          </div>
+
+          <div class="content-grid two">
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Market Heatmap</h2>
+                <span>Sector and stock pulse</span>
+              </div>
+              <div id="heatmap" class="heatmap"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Intelligence Feed</h2>
+                <span>Signals generated from market data</span>
+              </div>
+              <div id="feed" class="feed"></div>
+            </section>
+          </div>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Live Trade Tape</h2>
+              <span id="liveTickStatus">Waiting for ticks</span>
+            </div>
+            <div id="liveTape" class="live-tape"></div>
+          </section>
+
+          <div class="content-grid three">
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Sector Rotation</h2>
+                <span>Relative strength</span>
+              </div>
+              <div id="sectorRotation" class="optimizer"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Watchlist</h2>
+                <span>AI-ranked opportunities</span>
+              </div>
+              <div id="watchlist" class="feed"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Risk Radar</h2>
+                <span>Volatility and stress</span>
+              </div>
+              <div id="riskRadar" class="feed"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="stock" class="view">
+          <div class="stock-header">
+            <div>
+              <p class="eyebrow" id="stockSector">--</p>
+              <h2 id="stockName">--</h2>
+            </div>
+            <div class="price-box">
+              <strong id="stockPrice">--</strong>
+              <span id="stockChange">--</span>
+            </div>
+          </div>
+
+          <div class="content-grid chart-layout">
+            <section class="panel chart-panel">
+              <div class="panel-head">
+                <h2>Candlestick + Moving Averages</h2>
+                <span>90-session technical view</span>
+              </div>
+              <canvas id="priceChart" width="900" height="420"></canvas>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <h2>AI Prediction</h2>
+                <span>Model ensemble output</span>
+              </div>
+              <div id="predictionPanel" class="prediction-panel"></div>
+            </section>
+          </div>
+
+          <div class="content-grid three">
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Smart Alerts</h2>
+                <span>Triggered rules</span>
+              </div>
+              <div id="alerts" class="feed"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <h2>News Sentiment</h2>
+                <span>FinBERT-style scoring</span>
+              </div>
+              <div id="news" class="feed"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Anomaly Detection</h2>
+                <span>Isolation Forest</span>
+              </div>
+              <div id="anomalies" class="feed"></div>
+            </section>
+          </div>
+
+          <div class="content-grid three">
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Model Explainability</h2>
+                <span>SHAP-style drivers</span>
+              </div>
+              <div id="explainability" class="optimizer"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Backtest Snapshot</h2>
+                <span>Strategy simulation</span>
+              </div>
+              <div id="backtest" class="prediction-panel"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Options Radar</h2>
+                <span>Derivative-style signals</span>
+              </div>
+              <div id="optionsRadar" class="feed"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="screener" class="view">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Smart Stock Screener</h2>
+              <span>Filter by prediction, trend, RSI, and movement</span>
+            </div>
+            <div class="toolbar">
+              <input id="searchBox" placeholder="Search symbol, company, or sector" />
+              <select id="trendFilter">
+                <option value="ALL">All trends</option>
+                <option value="Bullish">Bullish</option>
+                <option value="Neutral">Neutral</option>
+                <option value="Bearish">Bearish</option>
+              </select>
+              <select id="rsiFilter">
+                <option value="ALL">All RSI</option>
+                <option value="OVERBOUGHT">Overbought</option>
+                <option value="NORMAL">Normal</option>
+                <option value="OVERSOLD">Oversold</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Symbol</th>
+                    <th>Company</th>
+                    <th>Sector</th>
+                    <th>Price</th>
+                    <th>Change</th>
+                    <th>RSI</th>
+                    <th>Trend</th>
+                    <th>Volume</th>
+                  </tr>
+                </thead>
+                <tbody id="screenerRows"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="assistant" class="view">
+          <section class="panel assistant-panel">
+            <div class="panel-head">
+              <h2>AI Financial Assistant</h2>
+              <span>Ask about movement, signals, risk, or sentiment</span>
+            </div>
+            <div class="assistant-input">
+              <input id="assistantQuestion" value="Why did this stock move today?" />
+              <button id="askButton">Ask AI</button>
+            </div>
+            <div id="assistantAnswer" class="assistant-answer"></div>
+          </section>
+        </section>
+
+        <section id="portfolio" class="view">
+          <div class="metrics-grid">
+            <article class="metric">
+              <span>Portfolio Value</span>
+              <strong id="portfolioValue">--</strong>
+              <small>Virtual marked-to-market</small>
+            </article>
+            <article class="metric">
+              <span>Sharpe Proxy</span>
+              <strong id="portfolioSharpe">--</strong>
+              <small>Risk adjusted signal</small>
+            </article>
+            <article class="metric">
+              <span>Value at Risk</span>
+              <strong id="portfolioVar">--</strong>
+              <small>Downside estimate</small>
+            </article>
+            <article class="metric">
+              <span>Diversification</span>
+              <strong id="portfolioDiversification">--</strong>
+              <small>Sector spread</small>
+            </article>
+          </div>
+          <div class="content-grid two">
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Portfolio Risk Analyzer</h2>
+                <span>Interview-ready risk metrics</span>
+              </div>
+              <div id="portfolioRows" class="portfolio-list"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Optimizer Output</h2>
+                <span>Simple risk-balanced allocation</span>
+              </div>
+              <div id="optimizer" class="optimizer"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="paper" class="view">
+          <div class="content-grid two">
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Paper Trading Simulator</h2>
+                <span>Virtual execution layer</span>
+              </div>
+              <div class="trade-form">
+                <input id="quantity" type="number" min="1" value="10" />
+                <button id="buyButton">Buy</button>
+                <button id="sellButton" class="ghost">Sell</button>
+              </div>
+              <div class="wallet">
+                <span>Virtual Balance</span>
+                <strong id="balance">--</strong>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Trade History</h2>
+                <span>Saved in browser storage</span>
+              </div>
+              <div id="trades" class="feed"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="reports" class="view">
+          <div class="content-grid two">
+            <section class="panel">
+              <div class="panel-head">
+                <h2>AI Analyst Report</h2>
+                <span>Auto-generated investment memo</span>
+              </div>
+              <div id="report" class="report"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Feature Checklist</h2>
+                <span>What this project demonstrates</span>
+              </div>
+              <div id="featureChecklist" class="tool-grid"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js?v=live"></script>
+  </body>
+</html>
